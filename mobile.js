@@ -40,6 +40,26 @@
     });
   }
 
+  // Offer a direct route to the experiment and the self-check on all 56 lessons.
+  function lessonLinks() {
+    const title = main.querySelector('#content h1');
+    if (!title || main.querySelector('.quick-lesson')) return;
+    const links = document.createElement('div');
+    links.className = 'quick-lesson';
+    for (const [label, selector] of [['先动手试试 ↓','#lab'],['直接自测 ↓','#note']]) {
+      const target = main.querySelector(selector)?.closest('article');
+      if (!target) continue;
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.onclick = () => target.scrollIntoView({block:'start'});
+      links.append(button);
+    }
+    if (links.childElementCount) title.after(links);
+  }
+  if (menu) {
+    lessonLinks();
+    new MutationObserver(lessonLinks).observe(document.getElementById('content'),{childList:true});
+  }
   const zoomed = new Map();
   window.addEventListener('hashchange', () => zoomed.clear());
   const observed = new Map();
