@@ -226,7 +226,7 @@ function toggle(){if(done[page])delete done[page];else done[page]=1;save();menu(
 function show(){
 page=Math.max(0,Math.min(7,Math.floor(+location.hash.slice(1)||1)-1));menu()
 let [name,title,lead,q,a,ps]=lessons[page]
-$('content').innerHTML=`<article><small>SUFFICIENT CONTEXT　 /　0${page+1}</small><h1>${title}</h1>${lead}
+$('content').innerHTML=`<wd-studio course="sufficient" lesson="${page}"></wd-studio><article><small>SUFFICIENT CONTEXT　 /　0${page+1}</small><h1>${title}</h1>${lead}
 <details><summary>查看八段原文与检索副本 · 《论语 · 子路》</summary>${docs.map(([n,t,d],i)=>'<p><b>D'+(i+1)+'　13.'+n+'</b>　'+t+'<br><small>'+d+'</small></p>').join('')}<a target="_blank" rel="noopener" href="https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102">维基文库底本 · CC BY-SA 4.0 ↗</a></details>
 <div class="spread"><h2>随文精读</h2><button onclick="let ds=[...document.querySelectorAll('.para')];let v=ds.some(e=>!e.open);ds.forEach(e=>e.open=v)">展开 / 收起全部段落</button></div>
 ${ps.map(([loc,body],j)=>`<details class="para" ${j===0?'open':''}><summary>${loc.slice(loc.indexOf(' ')+1)}</summary><p>${body}</p>${loc.includes('应用练习')?'项目设计练习':pdf(parseInt(loc))}</details>`).join('')}</article>

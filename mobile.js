@@ -97,7 +97,7 @@
       sizes.observe(el);
     }
     for (const svg of main.querySelectorAll('svg[viewBox]')) {
-      if (svg.closest('.diagram-scroll')) continue;
+      if (svg.closest('.diagram-scroll,wd-studio')) continue;
       const box = document.createElement('div');
       box.className = 'diagram-scroll';
       box.style.setProperty('--chart-width', Math.max(660,svg.viewBox.baseVal.width*1.8)+'px');

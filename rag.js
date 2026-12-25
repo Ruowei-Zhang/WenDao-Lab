@@ -321,7 +321,7 @@ function toggle(){if(done[page])delete done[page];else done[page]=1;save();menu(
 function show(){
 page=Math.max(0,Math.min(7,Math.floor(+location.hash.slice(1)||1)-1));menu()
 let [name,title,lead,q,a,ps]=lessons[page]
-$('content').innerHTML=`<article><small>RETRIEVAL-AUGMENTED GENERATION　 /　0${page+1}</small><h1>${title}</h1>${lead}
+$('content').innerHTML=`<wd-studio course="rag" lesson="${page}"></wd-studio><article><small>RETRIEVAL-AUGMENTED GENERATION　 /　0${page+1}</small><h1>${title}</h1>${lead}
 <p><b>主案例　子贡与子路问士，孔子分别怎样回答？</b></p>
 <details ${page===0?'open':''}><summary>对照两段原文 · 《论语 · 子路》</summary>${pair('A · 13.20 节选<br>'+A,'B · 13.28<br>'+B)}<a target="_blank" rel="noopener" href="https://zh.wikisource.org/w/index.php?title=論語/子路第十三&oldid=11118102">维基文库底本 · CC BY-SA 4.0 ↗</a></details>
 <div class="spread"><h2>随文精读</h2><button onclick="let ds=[...document.querySelectorAll('.para')];let v=ds.some(e=>!e.open);ds.forEach(e=>e.open=v)">展开 / 收起全部段落</button></div>
