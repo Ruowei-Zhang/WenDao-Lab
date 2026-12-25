@@ -1,0 +1,96 @@
+/* Shared touch layouts for the learning map and all seven readers. */
+.chapter-bar,.chart-toggle,.swipe-note{display:none}
+@media(max-width:1100px),(pointer:coarse){
+  html{scroll-padding-top:66px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  main,footer,.top{overflow-wrap:anywhere}
+  main :is(.row,.spread,.grid,.pair,.trailbody,.tools,.hero)>*{min-width:0}
+  button,nav button,summary,select,.link,.reader .lesson button,td button{min-height:44px}
+  button,select,summary,a{touch-action:manipulation}
+  summary{padding-block:7px}
+  input[type=range]{height:44px;touch-action:pan-y;display:block}
+  input[type=checkbox],input[type=radio]{width:21px;height:21px;accent-color:var(--blue)}
+  label:has(input:is([type=checkbox],[type=radio])){display:inline-block;min-height:44px;padding-block:6px}
+  select,textarea,input[type=text],input[type=number]{max-width:100%;font-size:16px}
+  .reader .lesson .mathbox,.formula,.mathbox,.scroll,.diagram-scroll{
+    min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-color:#7196ca transparent;scrollbar-width:thin
+  }
+  .reader .lesson .mathbox,.reader .mathbox,.formula,.mathbox{
+    white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:16px;
+    line-height:1.95;padding:12px 14px;font-variant-numeric:tabular-nums
+  }
+  .scroll table{white-space:normal;overflow-wrap:normal;word-break:normal}
+  .scroll :is(td,th){width:auto;min-width:4em;max-width:24em;white-space:nowrap}
+  .scroll :is(td,th).long-cell{white-space:normal;min-width:14em;overflow-wrap:anywhere}
+  .scroll :is(th,td):first-child{border-right:1px solid var(--line)}
+  .swipe-note{display:block;font-size:13px;color:var(--gray);margin:6px 0;line-height:1.5}
+  .chart-toggle{display:block;margin:5px auto;padding:7px 16px;font-size:14px;color:var(--blue)}
+  .diagram-scroll{margin:8px 0}
+  .hero .chart-toggle{justify-self:center}
+  .hero svg,.diagram-scroll svg{display:block;width:100%;height:auto}
+  main .diagram-scroll.enlarged svg{width:var(--chart-width);max-width:none;height:auto;margin:0}
+  .reader .lesson .flow,.reader .flow,.lesson .flow{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
+  }
+  .reader .lesson .flow button{margin:0;width:100%;min-width:0}
+  .flow button:not(:last-child):after{display:none}
+  .reader .tools select{font-size:16px}
+  .reader .lesson .row button{margin:0}
+  .reader .lesson .row{gap:8px}
+  .top a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:960px){
+  main.reader{display:block;padding-top:0}
+  .chapter-bar{display:flex;width:100%;justify-content:space-between;align-items:center;
+    border-radius:0;background:white;color:var(--blue);font-weight:650;gap:12px;font-size:15px}
+  .chapter-bar span{flex-shrink:0}
+  .chapter-panel{position:sticky;top:0;z-index:10;margin:0 0 12px;background:white;box-shadow:0 3px 10px #17396810}
+  .reader #menu{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+    padding:10px;max-height:65vh;max-height:65dvh;overflow:auto;overscroll-behavior:contain}
+  .reader #menu>div{grid-column:1/-1}
+  .reader #menu button{font-size:14px;margin:0;padding:7px}
+  .chapter-bar[aria-expanded=false]+#menu{display:none}
+  .reader .pair{grid-template-columns:minmax(0,1fr)}
+  .top>b{width:100%;order:4;font-size:14px;color:var(--gray)}
+  .hero{grid-template-columns:minmax(0,1fr);gap:10px}
+  .hero .diagram-scroll{width:100%;max-width:500px;margin:auto}
+}
+@media(max-width:600px){
+  .top{padding:5px 0;gap:4px}
+  .top a{font-size:14px}
+  .top a.brand{font-size:16px}
+  #nav{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;padding-block:3px;gap:2px}
+  #nav button{font-size:clamp(13px,3.55vw,15px);padding:6px 1px;text-align:center}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path button{font-size:15px;padding:8px}
+  .path small{font-size:12px}
+  .reader .tools,.trailbody,.lesson figure{padding:10px}
+  .reader article{line-height:1.8}
+  .reader h1{font-size:23px}
+  .reader .lesson .stack{grid-template-columns:45px minmax(0,1fr) 74px;gap:5px}
+  .reader .lesson .result{grid-template-columns:30% minmax(0,1fr) 65px}
+  .reader .lesson .result b,.lesson .stack b{font-size:13px}
+  .reader .lesson button,.reader #out button{font-size:14px}
+  blockquote{font-size:18px;padding:10px 12px}
+  .trailsteps button{font-size:14px;padding:8px}
+  .coursegrid a{overflow-wrap:anywhere}
+  .coursegrid b{font-size:16px}
+}
+@media(max-width:365px){
+  #nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .coursegrid{grid-template-columns:1fr}
+  .top a.brand{font-size:14px}
+  .reader .lesson .flow{grid-template-columns:1fr}
+}
+@media(min-width:961px){
+  .chapter-panel{display:contents}
+  .reader #menu{max-height:calc(100vh - 104px);overflow-y:auto}
+}
+
+@media(min-width:1101px) and (pointer:fine){
+  .diagram-scroll{display:contents}
+}
+@media(max-width:960px){
+  .reader .lesson .tools select{min-height:44px}
+  .reader article{scroll-margin-top:8px}
+}
