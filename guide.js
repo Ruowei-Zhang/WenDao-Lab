@@ -61,7 +61,7 @@ function rankSteps(r) {
 }
 
 function guide(){
-return `<wd-studio></wd-studio>${opening()}<article id="walk"><small>第二课　/　跟着一个问题走完六步</small><h1>找得到，排得前，就能回答吗？</h1><p>先找书里的材料，再判断材料能回答多少，最后核对说出口的话。点击「再追问日期」，观察哪一步会改变。</p><div id="trail">${trail()}</div>${rankExample()}</article>
+return `<a class="practice-entry" href="practice.html"><b>工程实践与实验复盘 →</b>《论语》24 道开发题 · 对比 10 种检索组合</a><wd-studio></wd-studio>${opening()}<article id="walk"><small>第二课　/　跟着一个问题走完六步</small><h1>找得到，排得前，就能回答吗？</h1><p>先找书里的材料，再判断材料能回答多少，最后核对说出口的话。点击「再追问日期」，观察哪一步会改变。</p><div id="trail">${trail()}</div>${rankExample()}</article>
 <article><h2>第三课　/　挑一个问题深入学</h2>先读 RAG 的全流程，再把检索部分拆开学。BM25 和 DPR 并行找材料，RRF 合并后再重排。FILCO 用来理解过滤，毕设暂不额外串联句级过滤器。
 <div class="coursegrid">${[['rag','RAG','看全局','问题怎样变成有出处的回答？'],['bm25','BM25','按字找','相同字词怎样得分？'],['dpr','Embedding 与 DPR','按意思找','求快怎样找到欲速？'],['rrf','RRF','合并排名','两路分数不同怎么办？'],['reranker','Cross-Encoder','重读候选','相关与可作证有何区别？'],['filco','FILCO','选材料','删掉哪些句子会丢证据？'],['sufficient','Sufficient Context','查缺项','何时补检、部分回答或拒答？']].map(([id,n,v,t],i)=>`<a href="${id}.html"><small>0${i+1} · ${v}</small><b>${n}</b>${t}</a>`).join('')}</div>
 <h3>论文要验证什么？</h3>固定候选、排序、模型和预算后，增加片段判断与集合判断，能否让更多答案既正确又有依据？也要检查是否误删证据、过度拒答或增加等待时间。

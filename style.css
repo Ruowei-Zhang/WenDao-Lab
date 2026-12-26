@@ -76,3 +76,4 @@ svg{max-width:100%}.case-title{margin:0;font-size:19px}
  #proof-result{padding:12px}
  .coverage{font-size:14px;gap:10px}
 }
+.practice-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:12px 16px;background:#e3f3ef;color:#09594f;text-decoration:none;margin-bottom:14px;border-radius:12px;font-size:14px}.practice-entry b{font-size:17px}

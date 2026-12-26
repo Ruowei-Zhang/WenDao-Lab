@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工程实践与实验复盘 · 问道研习室</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="practice.css">
+<header><div class="top"><a class="brand" href="index.html">← 问道研习室</a><b>工程实践与实验复盘</b></div></header>
+<main>
+<div class="tabs" id="tabs"></div>
+<section id="panel"></section>
+<details><summary>数据来自哪里？这些数字能说明什么？</summary>
+<p>来源为 selection-20261226-recheck 的本机开发记录。《论语》ws20-v1 共 501 条，24 道开发题含 6 道比较题，部分题共享同一原文。每题有一组或多组目标章号，每组至少命中一条才算找齐。未评价生成、引文或双层判断效果。</p>
+<p>4 项向量测试、4 项固定候选重排、10 项完整组合，各 24 题 × 3 轮，共 1296 次计时。本站回放其中 10 项组合的 720 次预热后单并发计时，不含加载、建库或生成。组合共用内存索引读取方式，计时含检索、融合、重排与组装。GPU 为 RTX 4060 Laptop 8 GB。不同轮次及硬件会有波动。</p>
+<p>本页离线读取精选数据，无实时模型。原始目标标注只用于评分。章节按实验底本编号，其他版本可能不同。演示题及其同源改写应与独立测试隔离。</p></details>
+<div class="row"><a href="dpr.html">向量原理</a><a href="rrf.html">RRF 精读</a><a href="reranker.html">重排原理</a><a href="sufficient.html">证据充分性</a></div>
+</main>
+<script src="practice-data.js"></script><script src="practice.js"></script>
+</html>
